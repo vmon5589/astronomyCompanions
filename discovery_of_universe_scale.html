@@ -302,6 +302,49 @@ nav .navToggle{ display:none; }
   .chk input{accent-color:var(--cyan); width:16px; height:16px}
   .spotlight{border:1px solid rgba(255,178,74,0.45); background:rgba(255,178,74,0.06); border-radius:12px; padding:12px 16px; margin:16px 0; font-size:14px}
   .spotlight b{color:var(--amber)}
+
+  /* drawn explainer figures (inline SVG) */
+  .svgfig{display:block; width:100%; height:auto; background:#000}
+  figure.solo{max-width:600px; margin:18px auto 0}
+
+  /* island-universe lab: fixed sky image left, live equation right */
+  .isplit{display:grid; grid-template-columns:minmax(0,38fr) minmax(0,62fr); align-items:stretch}
+  .isplit-img{background:#04050b; display:flex; align-items:center}
+  .isplit-img canvas{width:100%; height:auto}
+  .eqpanel{padding:18px 20px; display:flex; flex-direction:column; justify-content:center; gap:16px; border-left:1px solid var(--line)}
+  .eqk{font-size:11.5px; letter-spacing:1.2px; text-transform:uppercase; font-weight:700; color:var(--violet); margin-bottom:6px}
+  .eqline{display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:19px; color:var(--ink); font-family:"Times New Roman",Georgia,serif}
+  .eqline i{font-style:italic}
+  .eqline b{font-family:-apple-system,Segoe UI,Roboto,sans-serif; font-weight:700}
+  .eqline .live{color:var(--cyan); font-variant-numeric:tabular-nums}
+  .eqline .big{font-size:22px}
+  .frac{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.25}
+  .frac>span:first-child{border-bottom:1.5px solid currentColor; padding:0 6px 3px}
+  .frac>span:last-child{padding:3px 6px 0}
+  .eqnote{margin:0; font-size:14px; color:var(--muted)}
+  .eqnote b{color:var(--amber)}
+  @media(max-width:640px){
+    .isplit{grid-template-columns:1fr}
+    .isplit-img canvas{max-width:320px; margin:0 auto}
+    .eqpanel{border-left:0; border-top:1px solid var(--line); padding:16px}
+    .eqline{font-size:17px} .eqline .big{font-size:19px}
+  }
+  .svgfig text{fill:var(--muted); font:15px -apple-system,Segoe UI,Roboto,sans-serif}
+  .svgfig .ink{fill:var(--ink)} .svgfig .hd{fill:var(--ink); font-weight:700}
+  .svgfig .c-cyan{fill:var(--cyan)} .svgfig .c-amber{fill:var(--amber)} .svgfig .c-violet{fill:var(--violet)}
+  .svgfig .c-green{fill:var(--green)} .svgfig .c-rose{fill:var(--rose)}
+  .svgfig .sm{font-size:13px}
+  @media (max-width:560px){ .svgfig text{font-size:17px} .svgfig .sm{font-size:14px} }
+
+  /* clue board: how each piece of evidence pointed at the time */
+  .clues{display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); margin:12px 0 4px}
+  .clue{border:1px solid var(--line); border-left-width:3px; border-radius:12px; padding:10px 12px; background:rgba(0,0,0,0.28); font-size:13.5px; line-height:1.45}
+  .clue .yr{font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums}
+  .clue .pt{float:right; font-size:10.5px; letter-spacing:1px; text-transform:uppercase; font-weight:700; padding:1px 8px; border-radius:999px}
+  .clue.galaxies{border-left-color:var(--green)} .clue.galaxies .pt{color:var(--green); background:rgba(94,230,168,0.12)}
+  .clue.local{border-left-color:var(--rose)} .clue.local .pt{color:var(--rose); background:rgba(255,107,157,0.12)}
+  .clue.open{border-left-color:var(--amber)} .clue.open .pt{color:var(--amber); background:rgba(255,178,74,0.12)}
+  .clue-legend{font-size:12.5px; color:var(--muted)}
   .focus-band{display:inline-block; margin-left:8px; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--amber);
     border:1px solid rgba(255,178,74,0.45); border-radius:999px; padding:3px 9px; vertical-align:middle}
   blockquote.q{margin:14px 0; padding:8px 16px; border-left:3px solid var(--violet); color:#d9dcf5; font-style:italic; background:rgba(176,140,255,0.06); border-radius:0 10px 10px 0}
@@ -342,18 +385,20 @@ nav .navToggle{ display:none; }
       <a href="#dethrone">Dethroning the Sun</a>
       <a href="#vanmaanen">van Maanen</a>
       <a href="#debate">Great Debate</a>
+      <a href="#cracks">Cracks</a>
       <a href="#hubble">VAR!</a>
       <a href="#expansion">Expansion</a>
+      <a href="#bigbang">Primeval atom</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
   <h1>How we found out the universe is <span class="grad">vastly bigger</span> than our galaxy</h1>
-  <p class="sub">In 1900 the Milky Way was thought to be the entire cosmos. By 1931 it was one galaxy among countless others, all flying apart. Follow the trail of clues one discovery at a time. Each chapter covers what was known, what someone dared to think, how they tested it and what the data forced them to conclude.</p>
+  <p class="sub">In 1900 the Milky Way was thought to be the entire cosmos. By 1931 it was one galaxy among countless others, all flying apart, and by 1952 the universe had doubled again. Follow the trail of clues one discovery at a time. Each chapter covers what was known, what someone dared to think, how they tested it and what the data forced them to conclude.</p>
   <p class="byline">A fan-made, interactive companion to <b>The Day We Found the Universe</b> by <b>Marcia Bartusiak</b>. Move every slider and the plots recompute live.</p>
   <div class="trail">
-    <a href="#islands"><b>1755–1900</b>island universes</a>
+    <a href="#islands"><b>1755–1917</b>island universes</a>
     <a href="#leavitt"><b>1912</b>Leavitt</a>
     <a href="#calibrate"><b>1913</b>Hertzsprung</a>
     <a href="#slipher"><b>1912–17</b>Slipher</a>
@@ -362,8 +407,10 @@ nav .navToggle{ display:none; }
     <a class="focus" href="#dethrone"><b>1918</b>Sun dethroned</a>
     <a href="#vanmaanen"><b>1916–21</b>van Maanen</a>
     <a href="#debate"><b>1920</b>Great Debate</a>
+    <a href="#cracks"><b>1921–23</b>cracks</a>
     <a href="#hubble"><b>1923–25</b>VAR!</a>
     <a href="#expansion"><b>1927–31</b>expansion</a>
+    <a href="#bigbang"><b>1931–52</b>primeval atom</a>
   </div>
 </header>
 
@@ -381,7 +428,7 @@ nav .navToggle{ display:none; }
 <!-- 1. ISLAND UNIVERSES -->
 <!-- ============================================================= -->
 <section class="chapter" id="islands">
-  <span class="era">1755 – 1900 · One galaxy, or many?</span>
+  <span class="era">1755 – 1917 · One galaxy, or many?</span>
   <h2>Island universes and the spiral nebulae</h2>
   <p class="who">Immanuel Kant · William Herschel · Lord Rosse · <b>James Keeler</b></p>
 
@@ -396,9 +443,46 @@ nav .navToggle{ display:none; }
       <p>No one could measure how far away a spiral nebula was. The key question was <b>distance</b>. If Andromeda was the same size as the Milky Way, its small angular size meant it had to be unimaginably far away. If it was small, it could be a neighbor. Until someone found a way to measure distances, either answer was possible.</p></div>
   </div>
 
+  <div class="figrow two">
+    <figure>
+      <svg class="svgfig" viewBox="0 0 420 256" role="img" aria-label="Two possible distances for the 1885 nova in Andromeda: a nearby small cloud, or a distant galaxy">
+        <defs>
+          <radialGradient id="nv_neb"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb24a" stop-opacity=".25"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="nv_glow"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <line x1="30" y1="125" x2="410" y2="40" stroke="rgba(63,208,255,.45)" stroke-dasharray="4 4"/>
+        <line x1="30" y1="125" x2="410" y2="210" stroke="rgba(63,208,255,.45)" stroke-dasharray="4 4"/>
+        <ellipse cx="105" cy="125" rx="8" ry="17" fill="url(#nv_neb)"/>
+        <circle cx="105" cy="119" r="5" fill="url(#nv_glow)"/>
+        <ellipse cx="345" cy="125" rx="30" ry="71" fill="url(#nv_neb)"/>
+        <circle cx="345" cy="100" r="22" fill="url(#nv_glow)"/>
+        <circle cx="24" cy="125" r="5.5" fill="#3fd0ff"/><text x="24" y="146" text-anchor="middle" class="ink">Earth</text>
+        <line x1="105" y1="112" x2="118" y2="50" stroke="rgba(154,163,199,.6)"/>
+        <text x="64" y="22" class="hd">If it's close:</text>
+        <text x="64" y="41">a new star condensing in a small cloud</text>
+        <line x1="352" y1="122" x2="372" y2="205" stroke="rgba(154,163,199,.6)"/>
+        <text x="414" y="228" text-anchor="end" class="hd">If Andromeda is another galaxy:</text>
+        <text x="414" y="248" text-anchor="end">the nova shone like 50 million Suns</text>
+      </svg>
+      <figcaption>Same speck of light, two distances. Both clouds fill the same angle on the sky (dashed lines), so from Earth they look identical.</figcaption>
+    </figure>
+    <div class="spotlight" style="margin:0"><b>The 1885 nova.</b> An orange-yellow star flared near the centre of the Andromeda nebula. At its peak, around 6th magnitude, it was nearly as bright as the whole nebula. If Andromeda were a distant island universe, the star had to blaze with the energy of some 50 million suns, and no physics of the day could explain that. Astronomers found it far easier to believe they had watched a young sun switch on, "the formation of the nebula into a star," as Edwin Frost put it. Most concluded that spiral nebulae were stars or planets being born. (Today it's known as S Andromedae, a supernova.)</div>
+  </div>
+
+  <h3 style="margin-top:22px">The clues pile up, 1885–1917</h3>
+  <p class="clue-legend">Each card shows which way the clue seemed to point <i>at the time</i>: toward spirals being other <span style="color:var(--green)">galaxies</span>, toward them being <span style="color:var(--rose)">local</span> clouds, or <span style="color:var(--amber)">open</span>.</p>
+  <div class="clues">
+    <div class="clue local"><span class="pt">local</span><span class="yr">1885</span> · The nova in Andromeda rivals the whole nebula. Read as a star being born.</div>
+    <div class="clue galaxies"><span class="pt">galaxies</span><span class="yr">1899</span> · Julius Scheiner exposes a 7½-hour spectrum of Andromeda. It looks like the light of many stars, not glowing gas.</div>
+    <div class="clue open"><span class="pt">open</span><span class="yr">1900</span> · James Keeler estimates 120,000 spirals within reach. Too many to be a curiosity, but still no distances.</div>
+    <div class="clue galaxies"><span class="pt">galaxies</span><span class="yr">1908</span> · Edward Fath confirms the starlike spectrum but won't draw conclusions until someone measures the distance.</div>
+    <div class="clue local"><span class="pt">local</span><span class="yr">1910</span> · George Ritchey's 60-inch plates show soft "nebulous stars," which he takes for stars still forming.</div>
+    <div class="clue galaxies"><span class="pt">galaxies</span><span class="yr">1913–17</span> · Heber Curtis compares plates taken months apart and sees no rotation, so spirals must be huge and far. Their dark lanes look like the Milky Way's own dust.</div>
+  </div>
+
   <div class="lab">
     <h3><span class="dot"></span>If Andromeda were another Milky Way, how far would it be?</h3>
-    <p class="hint">The Andromeda nebula spans about 3.2° of sky, about six full Moons. Pick how big you think a galaxy is. The small-angle formula then tells you how far Andromeda must be. Note that the answer depends entirely on your assumption. That's why the debate went in circles for decades.</p>
+    <p class="hint">The Andromeda nebula spans about 3.2° of sky, about six full Moons. Pick how big you think a galaxy is. The small-angle formula, with the angle measured in radians, then tells you how far Andromeda must be. Note that the answer depends entirely on your assumption. That's why the debate went in circles for decades.</p>
     <div class="controls">
       <div class="ctl">
         <label>Assumed true diameter <b><span id="is_dlbl">100,000</span> ly</b></label>
@@ -419,9 +503,21 @@ nav .navToggle{ display:none; }
       <div class="stat"><div class="k">Implied distance</div><div class="v"><span id="is_dist">1.8 million</span> <small>ly</small></div></div>
       <div class="stat"><div class="k">vs. modern 2.5 Mly</div><div class="v" id="is_cmp" style="font-size:15px">×0.72</div></div>
     </div>
-    <figure><canvas id="is_canvas" width="900" height="300"></canvas>
-      <figcaption id="is_cap">Andromeda as a tilted spiral, drawn procedurally. The ruler shows the 3.2° it covers on the sky.</figcaption></figure>
-    <div class="eq">$$ d=\frac{D}{\theta}\quad(\theta\ \text{in radians}),\qquad \theta=3.2^\circ\times\frac{\pi}{180}=0.0559\ \text{rad} $$</div>
+    <figure class="isplit">
+      <div class="isplit-img"><canvas id="is_canvas" width="400" height="400" aria-label="The full Moon and the Andromeda galaxy drawn to the same angular scale"></canvas></div>
+      <div class="eqpanel" aria-live="polite">
+        <div class="eqstep">
+          <div class="eqk">1 · Convert the angle to radians</div>
+          <div class="eqline"><i>θ</i> = 3.2° × <span class="frac"><span>π</span><span>180</span></span> = <b class="live">0.0559</b> rad</div>
+        </div>
+        <div class="eqstep">
+          <div class="eqk">2 · Small-angle formula</div>
+          <div class="eqline"><i>d</i> = <span class="frac"><span><i>D</i></span><span><i>θ</i></span></span> = <span class="frac"><span><b class="live" id="is_eqD">100,000</b> ly</span><span>0.0559</span></span> = <b class="live big" id="is_eqd">1,790,000</b> ly</div>
+        </div>
+        <p class="eqnote">That's <b id="is_eqx">0.72</b> times the modern distance of 2.5 million light-years.</p>
+      </div>
+      <figcaption id="is_cap" style="grid-column:1/-1">Andromeda and the full Moon drawn to the same angular scale. Andromeda spans 3.2°, more than six Moons across. Move the slider: the angle stays fixed, and only your assumed size changes the distance.</figcaption>
+    </figure>
     <div class="vars"><div class="vh">Where</div><dl>
         <dt>$d$</dt><dd>the distance to Andromeda.</dd>
         <dt>$D$</dt><dd>Andromeda's assumed true diameter (in the same units you want $d$ in, for example light-years).</dd>
@@ -477,11 +573,11 @@ nav .navToggle{ display:none; }
     <div class="beat known"><div class="tag">What was known</div>
       <p>A star's apparent magnitude mixes up two things: how luminous it really is and how far away it is. A faint star could be a dim one nearby or a brilliant one far away. Parallax could untangle the two, but only for stars within a few hundred light-years.</p></div>
     <div class="beat idea"><div class="tag">The idea</div>
-      <p>The goal was to find a way to know a star's true luminosity without already knowing its distance. Then how bright the star looks would reveal how far away it is. Leavitt was a Harvard "computer," paid a few cents an hour to compare photographic plates. She catalogued over 1,700 variable stars in the Magellanic Clouds. The trick was that every star in the Small Magellanic Cloud is at about the <i>same</i> distance from us. So differences in apparent brightness there are differences in true brightness.</p></div>
+      <p>The goal was to find a way to know a star's true luminosity without already knowing its distance. Then how bright the star looks would reveal how far away it is. Leavitt was a Harvard "computer," paid a few cents an hour to compare photographic plates. Between 1904 and 1908 she found 1,777 variable stars in the Magellanic Clouds, and in her 1908 paper she noted in passing that the brighter ones had the longer periods. The trick was that every star in the Small Magellanic Cloud is at about the <i>same</i> distance from us. So differences in apparent brightness there are differences in true brightness.</p></div>
     <div class="beat test"><div class="tag">The test</div>
       <p>In 1912 she plotted 25 Cepheid variables in the Small Magellanic Cloud, brightness against pulsation period. The points fell on a clean line: the longer a Cepheid takes to pulse, the brighter it is.</p></div>
     <div class="beat found"><div class="tag">What she found</div>
-      <p>This was the period–luminosity relation, now called Leavitt's law. Time a Cepheid's period and you know its true luminosity. Compare that to how bright it looks and you get its distance. It became the first standard candle that could reach across the cosmos. It only needed calibrating.</p></div>
+      <p>This was the period–luminosity relation, now called Leavitt's law. Time a Cepheid's period and you know its true luminosity. Compare that to how bright it looks and you get its distance. It became the first standard candle that could reach across the cosmos. It only needed calibrating: the true brightness of a single Cepheid would set the distance to all of them. Leavitt never got to do it. Harvard kept her on other work, and she died of cancer in 1921, having discovered about 2,400 variable stars.</p></div>
   </div>
 
   <div class="lab">
@@ -973,7 +1069,24 @@ nav .navToggle{ display:none; }
     <div class="beat test"><div class="tag">The test</div>
       <p>The answer was dust. In 1930 Robert Trumpler showed that distant open clusters look dimmer than their size implies. Interstellar dust absorbs starlight along the galactic plane like a fog, so star counts in the plane only reach a few thousand light-years in any direction. That's why Kapteyn appeared to be at the centre. The globular clusters, which mostly lie high above or below the plane, could be seen over the fog.</p></div>
     <div class="beat found"><div class="tag">What it meant</div>
-      <p>The Sun isn't at the centre of the universe, or even of the Milky Way. Shapley moved us out of the centre as decisively as Copernicus had moved us off it. His scale was too large: the true distance to the centre is about 26,000 light-years. But his overall picture was right. The Sun lies in a minor spur, the Orion Arm, between larger spiral arms. Those arms were mapped only in the 1950s, long after Shapley.</p></div>
+      <p>The Sun isn't at the centre of the universe, or even of the Milky Way. Shapley moved us out of the centre as decisively as Copernicus had moved us off it. His scale was too large: the true distance to the centre is about 26,000 light-years. But his overall picture was right. In 1927 Jan Oort showed that the stars near the Sun circle a centre toward Sagittarius, the direction Shapley had found. The Sun lies in a minor spur, the Orion Arm, between larger spiral arms. Those arms were mapped only in the 1950s, long after Shapley.</p></div>
+  </div>
+
+  <div class="figrow two">
+    <figure>
+      <svg class="svgfig" viewBox="0 0 420 262" role="img" aria-label="Milky Way diameters drawn to scale: Shapley 300,000 light-years, today 100,000, Kapteyn 30,000">
+        <defs><radialGradient id="mw_disc"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".55"/><stop offset=".3" stop-color="#b08cff" stop-opacity=".22"/><stop offset="1" stop-color="#b08cff" stop-opacity=".05"/></radialGradient></defs>
+        <circle cx="122" cy="122" r="110" fill="url(#mw_disc)" stroke="rgba(255,178,74,.6)"/>
+        <circle cx="122" cy="122" r="2" fill="rgba(232,236,255,.7)"/><circle cx="169.6" cy="122" r="3.6" fill="#ffd27a"/><text x="122" y="150" text-anchor="middle" class="sm">Sun: 65,000 ly from centre</text>
+        <text x="127" y="252" text-anchor="middle" class="hd">Shapley, 1918 · 300,000 ly</text>
+        <circle cx="306" cy="122" r="36.7" fill="url(#mw_disc)" stroke="rgba(94,230,168,.7)"/>
+        <text x="306" y="182" text-anchor="middle" class="hd">Today</text><text x="306" y="200" text-anchor="middle">~100,000 ly</text>
+        <circle cx="378" cy="122" r="11" fill="url(#mw_disc)" stroke="rgba(154,163,199,.8)"/>
+        <text x="378" y="84" text-anchor="middle" class="hd">Kapteyn</text><text x="378" y="102" text-anchor="middle">~30,000 ly</text>
+      </svg>
+      <figcaption>Milky Way diameters drawn to scale. Before Shapley, most astronomers pictured a system 20,000–30,000 light-years wide.</figcaption>
+    </figure>
+    <div class="spotlight" style="margin:0"><b>Too big, then just right.</b> Shapley ended up claiming the Milky Way was about 300,000 light-years wide and the dominant feature of the universe. A galaxy that size made the island-universe idea hard to believe: if Andromeda were as large, it would have to be far more distant than anyone imagined, and the 1885 nova far brighter than any known physics allowed. So Shapley, who had once leaned toward island universes, turned around and argued that the spirals were small and probably inside the Milky Way. His scale shrank to today's ~100,000 light-years once astronomers accounted for dust and learned to tell apart the different kinds of pulsating stars he had treated as one.</div>
   </div>
 
   <div class="lab">
@@ -1072,9 +1185,9 @@ nav .navToggle{ display:none; }
     <div class="beat idea"><div class="tag">The idea</div>
       <p>The goal was to detect whether spiral nebulae rotate, and how fast, by watching features in their arms move over the years. If spiral nebulae rotate, comparing old and new plates should show knots in their arms shifting along the spiral. The angular rate, combined with the distance, gives a physical speed. The farther away a spiral is, the faster it must really spin to show any visible drift, so the measurement also tests how far away spirals can be.</p></div>
     <div class="beat test"><div class="tag">The test</div>
-      <p>From 1916 on he reported motions of about 0.02″ per year in M101 and other spirals. If real, a spiral millions of light-years away would have to spin faster than light. So spirals must be small and nearby.</p></div>
+      <p>From 1916 on he reported motions of about 0.02″ per year in M101 and other spirals, enough for M101 to turn once every 85,000 years. If real, a spiral millions of light-years away would have to spin faster than light. So spirals must be small and nearby.</p></div>
     <div class="beat found"><div class="tag">The verdict</div>
-      <p>The motions weren't real. They were systematic errors at the edge of what plates and measuring engines could detect. Still, Shapley trusted his friend's numbers, and they reinforced his view that spirals were local. The episode held up acceptance of island universes for years. In 1935 Hubble's own remeasurements showed no rotation could be detected.</p></div>
+      <p>The motions weren't real. They were systematic errors at the edge of what plates and measuring engines could detect. Van Maanen was so respected that almost no one questioned him. Curtis was an exception: he pointed out that some of the oldest plates dated from 1900 and couldn't fairly be compared with modern ones. Shapley trusted his friend's numbers, and they reinforced his view that spirals were local. The episode held up acceptance of island universes for years. Hubble left the matter alone for a decade. When van Maanen claimed rotation in yet another spiral, Hubble remeasured the same objects, with help from others, and in 1935 showed that no rotation could be detected.</p></div>
   </div>
 
   <div class="lab">
@@ -1160,12 +1273,58 @@ nav .navToggle{ display:none; }
       <p>Neither side won outright. Each was right about something and wrong about something else. Shapley left for the Harvard College Observatory directorship in 1921, leaving the 100-inch telescope at Mount Wilson to Edwin Hubble.</p></div>
   </div>
 
+  <div class="spotlight"><b>Less a debate than two talks.</b> Shapley was a candidate to direct Harvard College Observatory, and Harvard's people were in the audience. He wanted a discussion, not a showdown. He pitched his talk at a general level, down to explaining what a light-year is, betting that proving the Milky Way enormous would push the spirals aside on its own. He even allowed that spirals could be galaxies, but only if the Milky Way were cut to a tenth of his size. Curtis came to fight. He attacked a galaxy size built on just 11 Cepheids, then argued that spiral spectra show stars, not gas, and that no spiral had ever been found inside the Milky Way. The real debate came afterward, in papers the two traded and revised for months before they appeared in the <i>Bulletin of the National Research Council</i> in 1921. There Shapley leaned on van Maanen: how could spirals visibly turn within a few years if they were as large as the Milky Way?</div>
+
   <div class="lab">
     <h3><span class="dot"></span>Score the debate with hindsight</h3>
     <p class="hint">For each question, pick who you think was right. The answer and the reason appear once you choose. Some questions have a twist.</p>
     <div class="deb-grid" id="deb_grid"></div>
     <div class="score" id="deb_score">Score: <b>0</b> / 0</div>
   </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- 9b. CRACKS -->
+<!-- ============================================================= -->
+<section class="chapter" id="cracks">
+  <span class="era">1921 – 1923 · The Big Galaxy starts to crack</span>
+  <h2>Cracks in the Big Galaxy</h2>
+  <p class="who"><b>Knut Lundmark</b> · <b>Ernst Öpik</b> · Harlow Shapley</p>
+
+  <div class="beats">
+    <div class="beat known"><div class="tag">What was known</div>
+      <p>After the debate, Shapley's 300,000-light-year Milky Way and van Maanen's spinning spirals still dominated. Most astronomers wanted direct evidence before accepting other galaxies, not arguments from plausibility.</p></div>
+    <div class="beat idea"><div class="tag">The idea</div>
+      <p>The goal was to estimate how far the spirals are without relying on van Maanen's motions, using only their light, their structure and their speed of rotation.</p></div>
+    <div class="beat test"><div class="tag">The tests</div>
+      <p>At Lick Observatory in 1921, Knut Lundmark gathered light from M33 for about 30 hours with the Crossley reflector. Its arms gave the spectrum of ordinary stars. The misty knots others called "nebulous stars" looked to him like great crowds of distant stars. In 1922 Ernst Öpik in Estonia assumed Andromeda's mass and brightness were comparable to the Milky Way's and put it 1.5 million light-years away. In 1923 Shapley himself placed the irregular nebula NGC 6822 roughly a million light-years away, well beyond his own galaxy, by comparing its brightest stars with those of the Large Magellanic Cloud.</p></div>
+    <div class="beat found"><div class="tag">Where things stood</div>
+      <p>Lundmark concluded that the spiral arms "speak for a large distance" and became one of the loudest voices for other galaxies. Öpik's result, he wrote, increased the probability that Andromeda "is a stellar universe comparable with our Galaxy." Yet each estimate rested on an assumption, so none was decisive. Shapley still held that spirals were neither galaxy-sized nor made of stars. What was missing was a standard candle seen inside a spiral.</p></div>
+  </div>
+
+  <figure class="solo">
+    <svg class="svgfig" viewBox="0 0 420 262" role="img" aria-label="A blurry knot in a spiral arm, magnified into a crowd of faint stars">
+      <defs>
+        <filter id="lk_blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+        <radialGradient id="lk_knot"><stop offset="0" stop-color="#fff1d6" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb24a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb24a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g transform="translate(0,26)">
+      <path d="M10 170 C 60 150, 90 120, 120 70" stroke="rgba(255,210,150,.35)" stroke-width="26" fill="none" filter="url(#lk_blur)"/>
+      <circle cx="92" cy="122" r="20" fill="url(#lk_knot)" filter="url(#lk_blur)"/>
+      <circle cx="92" cy="122" r="17" fill="none" stroke="rgba(63,208,255,.7)" stroke-dasharray="3 3"/>
+      <line x1="92" y1="105" x2="300" y2="34" stroke="rgba(63,208,255,.35)"/>
+      <line x1="92" y1="139" x2="300" y2="206" stroke="rgba(63,208,255,.35)"/>
+      <circle cx="300" cy="120" r="86" fill="#03040a" stroke="rgba(63,208,255,.7)"/>
+      <g id="lk_stars"></g>
+      </g>
+      <text x="12" y="20" class="hd">On the plate</text>
+      <text x="12" y="39">a fuzzy "nebulous star"</text>
+      <text x="12" y="252" class="sm">Ritchey: a star still forming?</text>
+      <text x="412" y="20" text-anchor="end" class="hd">Lundmark's reading</text>
+      <text x="412" y="39" text-anchor="end">many distant stars</text>
+    </svg>
+    <figcaption>One fuzzy knot, two readings. Too far away to be split into separate points, a crowd of stars blurs into a single soft patch.</figcaption>
+  </figure>
 </section>
 
 <!-- ============================================================= -->
@@ -1186,6 +1345,8 @@ nav .navToggle{ display:none; }
     <div class="beat found"><div class="tag">What he found</div>
       <p>Andromeda is a galaxy in its own right. Hubble wrote to Shapley in early 1924. On reading the letter, Shapley reportedly said: <i>"Here is the letter that has destroyed my universe."</i> Wary of van Maanen's results, Hubble held off publishing. His paper was finally read for him at the joint AAS–AAAS meeting in Washington on <b>January 1, 1925</b>. That's the day of Bartusiak's title.</p></div>
   </div>
+
+  <div class="spotlight"><b>From one star to a verdict.</b> V1 was some 7,000 times brighter than the Sun on the 1920s scale, yet 100,000 times too faint for the eye. Only enormous distance could explain both. Over the following months Hubble kept photographing and tracking every rise and fall. He found 36 variables in Andromeda, 12 of them Cepheids, then 22 Cepheids in M33. His plates also broke the spirals' outer edges into individual stars, not glowing nurseries. Shapley first replied that V1 probably wasn't a Cepheid, and that Cepheids with periods over 20 days weren't reliable yardsticks anyway. But word spread long before Hubble published, and Shapley conceded, though it meant doubting his friend van Maanen. Shapley was the leading Cepheid expert of his day. Had he stayed at Mount Wilson, and been less sure the Milky Way was everything, the discovery might have been his.</div>
 
   <div class="lab">
     <h3><span class="dot"></span>Find the variable: blink the plates</h3>
@@ -1287,10 +1448,55 @@ nav .navToggle{ display:none; }
     <div class="beat idea"><div class="tag">The idea</div>
       <p>The goal was to find out whether the universe is static or expanding, by testing whether galaxies' velocities are related to their distances. In 1927 Lemaître, a Belgian priest and physicist, combined an expanding solution with Slipher's redshifts and Hubble's distances. He predicted that velocity should grow in proportion to distance and estimated the rate. He published in an obscure Belgian journal, and almost no one noticed.</p></div>
     <div class="beat test"><div class="tag">The test</div>
-      <p>In 1929 Hubble plotted velocity against distance for 24 galaxies, using Cepheid and brightest-star distances and mostly Slipher's velocities. The trend was rough but clear. By 1931 Humason's far fainter spectra had pushed it out to about 20,000 km/s.</p></div>
+      <p>Prompted by Willem de Sitter, Hubble set out to see whether a galaxy's redshift follows its distance. In 1929 he plotted velocity against distance for 24 galaxies out to about 6 million light-years, using Cepheid and brightest-star distances and mostly Slipher's velocities, at first without crediting him. The trend was rough but clear: double the distance, double the speed, about 500 km/s for every megaparsec. Hubble called the rate K. Humason's faint NGC 7619, at 3,779 km/s, fell right on the extended line. By 1931 Humason's far fainter spectra had pushed it out to about 20,000 km/s.</p></div>
     <div class="beat found"><div class="tag">What they found</div>
-      <p>The redshift–distance law, now Hubble's law (formally renamed the Hubble–Lemaître law in 2018), is v = H₀ d. Space itself is expanding. When Eddington arranged an English translation of Lemaître's paper in 1931, the section with his rate estimate was left out. In 1931 Einstein visited Mount Wilson and accepted the expansion.</p></div>
+      <p>The redshift–distance law, now Hubble's law (formally renamed the Hubble–Lemaître law in 2018), is v = H₀ d. Space itself is expanding. When Eddington arranged an English translation of Lemaître's paper in 1931, the section with his rate estimate was left out. In 1931 Einstein visited Mount Wilson, accepted the expansion and dropped his cosmological constant. He had never liked it: it spoiled the beauty of his theory.</p></div>
   </div>
+
+  <figure class="solo">
+    <svg class="svgfig" id="mdl_svg" viewBox="0 0 420 262" role="img" aria-label="Three relativistic universes: Einstein's static one, de Sitter's empty expanding one, and the Friedmann–Lemaître expanding universe with matter">
+      <text x="70" y="22" text-anchor="middle" class="hd">Einstein 1917</text>
+      <text x="70" y="40" text-anchor="middle" class="sm">matter + Λ balanced</text>
+      <text x="210" y="22" text-anchor="middle" class="hd">de Sitter 1917</text>
+      <text x="210" y="40" text-anchor="middle" class="sm">no matter, only Λ</text>
+      <text x="350" y="22" text-anchor="middle" class="hd">Lemaître 1927</text>
+      <text x="350" y="40" text-anchor="middle" class="sm">matter, unbalanced</text>
+      <g id="mdl_dots"></g>
+      <text x="70" y="226" text-anchor="middle" class="c-amber">static</text>
+      <text x="70" y="245" text-anchor="middle" class="sm">nothing moves</text>
+      <text x="210" y="226" text-anchor="middle" class="c-violet">expands</text>
+      <text x="210" y="245" text-anchor="middle" class="sm">but empty</text>
+      <text x="350" y="226" text-anchor="middle" class="c-green">space stretches</text>
+      <text x="350" y="245" text-anchor="middle" class="sm">(or shrinks)</text>
+    </svg>
+    <figcaption>Three solutions of general relativity, each read top to bottom as time passes. Only the third holds matter <i>and</i> moves. Friedmann found it in 1922 as pure mathematics, with no nebulae or redshifts, and died of typhoid in 1925. Lemaître found it again in 1927 and tied it to the receding galaxies.</figcaption>
+  </figure>
+
+  <div class="figrow two">
+    <figure>
+      <svg class="svgfig" viewBox="0 0 420 236" role="img" aria-label="Hubble's three-rung distance ladder: Cepheids, then brightest stars, then average galaxy brightness">
+        <line x1="20" y1="196" x2="404" y2="196" stroke="rgba(140,160,230,.4)"/>
+        <g class="sm">
+          <text x="20" y="212" text-anchor="middle">0</text><text x="125" y="212" text-anchor="middle">2</text>
+          <text x="229" y="212" text-anchor="middle">4</text><text x="334" y="212" text-anchor="middle">6</text>
+        </g>
+        <text x="212" y="231" text-anchor="middle" class="sm">million light-years (Hubble's 1929 scale)</text>
+        <rect x="20" y="40" width="52" height="30" rx="6" fill="rgba(63,208,255,.25)" stroke="#3fd0ff"/>
+        <text x="80" y="53" class="hd">1 · Cepheids</text><text x="80" y="67" class="sm">the nearest few galaxies</text>
+        <rect x="56" y="94" width="120" height="30" rx="6" fill="rgba(176,140,255,.25)" stroke="#b08cff"/>
+        <text x="184" y="107" class="hd">2 · Brightest stars</text><text x="184" y="121" class="sm">calibrated on rung 1</text>
+        <rect x="150" y="148" width="220" height="30" rx="6" fill="rgba(255,178,74,.22)" stroke="#ffb24a"/>
+        <text x="160" y="168" class="hd sm">3 · Average galaxy brightness</text>
+        <path d="M46 72 L 66 92" stroke="rgba(232,236,255,.6)" fill="none" marker-end="url(#ld_arr)"/>
+        <path d="M150 126 L 170 146" stroke="rgba(232,236,255,.6)" fill="none" marker-end="url(#ld_arr)"/>
+        <defs><marker id="ld_arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="rgba(232,236,255,.7)"/></marker></defs>
+      </svg>
+      <figcaption>How Hubble reached 6 million light-years. Each rung borrows its calibration from the one before, so any error on the bottom rung carries all the way up.</figcaption>
+    </figure>
+    <div class="spotlight" style="margin:0"><b>The janitor who measured the universe.</b> Milton Humason left school after eighth grade to work at the Mount Wilson hotel and drove mule trains up the mountain. He married the observatory engineer's daughter and took a job as janitor. He began helping astronomers at night, won their respect, learned the trade and rose to assistant astronomer. Hubble supplied the distances and Humason the redshifts, from spectra that took nights to expose. He got steadily better at reading the lines, and by 1931 he had redshifts of 20,000 km/s. Hubble himself was cautious. He brought two tough critics in to review his draft and redid the analysis on more galaxies. And he declined to say what the law <i>meant</i>, leaving interpretation to de Sitter and the theorists.</div>
+  </div>
+
+  <div class="spotlight"><b>Who discovered the expanding universe?</b> Not quite Hubble in 1929, as textbooks often say. Lemaître, a Belgian priest and Arthur Eddington's former student, had already argued in 1927 that galaxies recede because space itself is stretching at every point. That means we aren't at the centre of anything. He sent the paper to Eddington, who overlooked it. Einstein told him the universe could not be in motion, and Lemaître decided Einstein was "not current with the astronomical facts." De Sitter dismissed the work too. The expanding universe arrived only when Hubble and Humason's uniform outward motion was read through Lemaître's model. Not everyone accepted it: "tired light" proposed that photons lose energy on the long trip. Hubble noted that this would require new physics, which shouldn't be invented unless the data demanded it.</div>
 
   <div class="lab">
     <h3><span class="dot"></span>Rebuild Hubble's diagram, then fix its distances</h3>
@@ -1359,11 +1565,42 @@ nav .navToggle{ display:none; }
   </div>
 </section>
 
+<!-- ============================================================= -->
+<!-- 12. PRIMEVAL ATOM / BAADE -->
+<!-- ============================================================= -->
+<section class="chapter" id="bigbang">
+  <span class="era">1931 – 1952 · Running the film backward</span>
+  <h2>The primeval atom and the doubled universe</h2>
+  <p class="who">Arthur Eddington · <b>Georges Lemaître</b> · <b>Walter Baade</b></p>
+
+  <div class="beats">
+    <div class="beat known"><div class="tag">What was known</div>
+      <p>If the galaxies are flying apart, they were once closer together. Eddington rewound relativity's equations but stopped short of a beginning. He pictured something more like a train slowly gathering speed.</p></div>
+    <div class="beat idea"><div class="tag">The idea</div>
+      <p>Lemaître went all the way back. Inspired by radioactive elements, which seemed to last about as long as the universe's estimated age, he proposed in 1931 that everything began as one unstable "primeval atom." It had the weight of the whole universe and split into smaller and smaller pieces. Stars and galaxies formed from the fragments blasted outward. "The evolution of the world can be compared to a display of fireworks that has just ended… Standing on a well-chilled cinder, we see the slow fading of the suns." This picture grew into the Big Bang.</p></div>
+    <div class="beat test"><div class="tag">The problem</div>
+      <p>Hubble's expansion rate, run backward, gave the universe an age of only about 2 billion years. Geologists put Earth's crust at roughly 3 billion years or more, and some stars were thought to be 10 billion years old. A universe younger than its own contents had to be wrong somewhere.</p></div>
+    <div class="beat found"><div class="tag">What Baade found</div>
+      <p>In 1952 Walter Baade, working with the 100-inch at Mount Wilson and the new 200-inch at Palomar, showed that there are <b>two kinds of Cepheids</b>. The ones Hubble saw in Andromeda are about four times more luminous than the kind Shapley had used to calibrate the scale. Andromeda was twice as far away as Hubble thought, which made it about as large as the Milky Way. The universe doubled in size and age at a stroke, and later recalibrations kept pushing the age up, to today's 13.8 billion years.</p></div>
+  </div>
+
+  <div class="figrow two">
+    <figure style="padding-top:6px">
+      <div id="plot_pops" class="plot" style="height:300px"></div>
+      <figcaption>Two Cepheid families. Read V1's 31.4-day period off the wrong line and it seems 1.5 magnitudes fainter than it is, which puts it at half its true distance.</figcaption>
+    </figure>
+    <figure style="padding-top:6px">
+      <div id="plot_m31hist" class="plot" style="height:300px"></div>
+      <figcaption>Distance to Andromeda as estimated over time (rounded). The dashed line is the full width of Shapley's 1918 Milky Way.</figcaption>
+    </figure>
+  </div>
+</section>
+
 </main>
 </div>
 
 <footer>
-  <p><b>About this companion.</b> A hobby project that pairs the discovery stories in <b>Marcia Bartusiak's <i>The Day We Found the Universe</i></b> with interactive recreations of the measurements. The plots compute real formulae live. The globular-cluster map combines twelve real clusters (approximate catalogue positions) with a simulated population drawn from the measured halo distribution. Hubble's 1929 points follow his published table as commonly reproduced, and the 1931 points are approximate. Galaxy and cluster images are drawn procedurally in your browser.</p>
+  <p><b>About this companion.</b> A hobby project that pairs the discovery stories in <b>Marcia Bartusiak's <i>The Day We Found the Universe</i></b> with interactive recreations of the measurements. The plots compute real formulae live. The globular-cluster map combines twelve real clusters (approximate catalogue positions) with a simulated population drawn from the measured halo distribution. Hubble's 1929 points follow his published table as commonly reproduced, and the 1931 points are approximate. Galaxy and cluster images are drawn procedurally in your browser. The Andromeda-distance history uses rounded published values, and the Type II Cepheid line is a simplified 1.5-mag offset.</p>
   <p style="margin-top:8px">Conventions: $1$ pc $=3.26$ ly, $1$ kpc $=3.086\times10^{16}$ km, $c=299{,}792$ km/s, $G=6.674\times10^{-11}$ SI, modern $R_0=8.2$ kpc, $M_V(\text{RR Lyrae})=+0.6$, Cepheid relation $M_V=-2.43(\log P-1)-4.05$. Historical calibrations are simplified to show their effect, not to reproduce every published number. Not affiliated with the author or publisher.</p>
 </footer>
 
@@ -1447,23 +1684,38 @@ function drawGalaxy(x,cx,cy,R,tilt,rot,seed,n,opts){
 (function(){
   const sl=$('is_diam'), pre=$('is_preset'), cv=$('is_canvas'), x=cv.getContext('2d');
   const TH=3.2*Math.PI/180;
-  const bg=document.createElement('canvas'); bg.width=cv.width; bg.height=cv.height;
-  (function(){ const b=bg.getContext('2d'); b.fillStyle='#04050b'; b.fillRect(0,0,bg.width,bg.height);
-    const r=mulberry32(7); for(let i=0;i<500;i++){ b.fillStyle=`rgba(220,228,255,${0.2+r()*0.6})`; b.fillRect(r()*bg.width,r()*bg.height,r()<0.1?1.5:0.8,r()<0.1?1.5:0.8); }
-    b.save(); b.translate(450,150); b.rotate(-0.6); drawGalaxy(b,0,0,180,0.32,0.4,11,5000,{dust:true}); b.restore(); })();
+  // fixed sky image, one scale for both objects: 3.2° = 300 px, so the 0.5° Moon = 47 px
+  (function(){
+    const W=cv.width, H=cv.height, PX=300/3.2;
+    x.fillStyle='#04050b'; x.fillRect(0,0,W,H);
+    const r=mulberry32(7); for(let i=0;i<260;i++){ x.fillStyle=`rgba(220,228,255,${0.2+r()*0.6})`; x.fillRect(r()*W,r()*H,r()<0.1?1.6:0.9,r()<0.1?1.6:0.9); }
+    // Andromeda: major axis 3.2°, drawn along the diagonal
+    x.save(); x.translate(205,228); x.rotate(-0.55); drawGalaxy(x,0,0,150,0.32,0.4,11,4200,{dust:true}); x.restore();
+    // full Moon, 0.5° across
+    const mx=78, my=78, mr=0.25*PX;
+    const g=x.createRadialGradient(mx-mr*0.35,my-mr*0.35,mr*0.1,mx,my,mr);
+    g.addColorStop(0,'#f4f1e6'); g.addColorStop(0.7,'#cfcabb'); g.addColorStop(1,'#9d998c');
+    x.fillStyle=g; x.beginPath(); x.arc(mx,my,mr,0,7); x.fill();
+    x.fillStyle='rgba(90,90,96,0.35)';
+    [[-0.3,-0.25,0.28],[0.15,-0.35,0.2],[0.25,0.1,0.22],[-0.1,0.3,0.15]].forEach(([dx,dy,rr])=>{ x.beginPath(); x.arc(mx+dx*mr,my+dy*mr,rr*mr,0,7); x.fill(); });
+    // rulers and labels
+    function ruler(x0,x1,y,txt){ x.strokeStyle='rgba(255,178,74,0.9)'; x.lineWidth=2; x.beginPath();
+      x.moveTo(x0,y); x.lineTo(x1,y); x.moveTo(x0,y-6); x.lineTo(x0,y+6); x.moveTo(x1,y-6); x.lineTo(x1,y+6); x.stroke();
+      x.fillStyle='#ffb24a'; x.font='bold 17px -apple-system,Segoe UI,sans-serif'; x.textAlign='center'; x.fillText(txt,(x0+x1)/2,y+24); }
+    ruler(mx-mr,mx+mr,my+mr+14,'0.5°');
+    ruler(55,355,368,'3.2°');
+    x.fillStyle='#e8ecff'; x.font='600 17px -apple-system,Segoe UI,sans-serif'; x.textAlign='left';
+    x.fillText('Full Moon',mx+mr+12,my-4);
+    x.textAlign='right'; x.fillText('Andromeda',388,124);
+  })();
   function upd(){
     const D=Math.pow(10,+sl.value), d=D/TH;
     $('is_dlbl').textContent=round3(D);
     $('is_dist').textContent=lyWords(d);
     $('is_cmp').textContent='×'+(d/2.5e6).toPrecision(2);
-    x.drawImage(bg,0,0);
-    // angular ruler
-    x.strokeStyle='rgba(255,178,74,0.85)'; x.lineWidth=1.5; x.beginPath();
-    x.moveTo(450-150,262); x.lineTo(450+150,262); x.moveTo(300,256); x.lineTo(300,268); x.moveTo(600,256); x.lineTo(600,268); x.stroke();
-    x.fillStyle='#ffb24a'; x.font='13px -apple-system,sans-serif'; x.textAlign='center';
-    x.fillText('θ = 3.2°  →  true size '+round3(D)+' ly  ⇒  '+lyWords(d)+' ly away',450,288);
-    x.textAlign='left'; x.fillStyle='#9aa3c7'; x.fillText('Moon for scale',22,30);
-    x.strokeStyle='rgba(230,230,240,0.6)'; x.beginPath(); x.arc(70,58,23,0,7); x.stroke(); // 0.5° = 47 px when 3.2° = 300 px
+    $('is_eqD').textContent=round3(D);
+    $('is_eqd').textContent=round3(d);
+    $('is_eqx').textContent=(d/2.5e6).toPrecision(2);
   }
   sl.addEventListener('input',upd);
   pre.addEventListener('change',()=>{ sl.value=pre.value; upd(); });
@@ -1982,6 +2234,14 @@ function constellationFor(l,b){ if(Math.abs(b)<15 && Math.abs(l)<13) return 'Sag
       def:'Einstein’s 1915 theory of gravity as the curvature of spacetime. Applied to the whole cosmos, it allows expanding universes.',terms:['general relativity']},
     'blink':{label:'Blink comparator',wiki:W+'Blink_comparator',
       def:'A device that flips rapidly between two plates of the same field, so any star that changed brightness or position appears to jump.',terms:['blinking','blink comparator']},
+    'radian':{label:'Radian',wiki:W+'Radian',
+      def:'The natural unit of angle: the angle at which an arc of a circle is as long as the circle’s radius. A full circle is 2π radians, so 1 radian ≈ 57.3°. Astronomers prefer it because for the small angles objects cover on the sky, true size = distance × angle with no conversion factor. That is what makes the small-angle formula d = D/θ work.',terms:['radians','radian']},
+    'primeval-atom':{label:'Primeval atom',wiki:W+'Big_Bang',
+      def:'Lemaître’s 1931 proposal that the universe began as a single dense “atom” that broke apart, the forerunner of the Big Bang theory.',terms:['primeval atom','Big Bang']},
+    'cepheid-types':{label:'Two kinds of Cepheids',wiki:W+'Type_II_Cepheid',
+      def:'Classical (Type I) Cepheids are young, massive stars. Type II Cepheids are old and about four times (1.5 mag) fainter at the same period. Baade’s 1952 split doubled the distance scale.',terms:['two kinds of Cepheids','Cepheid families']},
+    'tired-light':{label:'Tired light',wiki:W+'Tired_light',
+      def:'A 1929 alternative to expansion: photons lose energy on their long journey, reddening without any motion. It needs physics that has never been found and conflicts with later observations.',terms:['tired light']},
     'light-year':{label:'Light-year / parsec',wiki:W+'Parsec',
       def:'A light-year is the distance light travels in a year. A parsec is 3.26 ly, the distance at which a star shows 1″ of parallax. 1 kpc = 1,000 pc.',terms:['light-years','light-year','parsecs','parsec']}
   };
@@ -2135,6 +2395,86 @@ function constellationFor(l,b){ if(Math.abs(b)<15 && Math.abs(l)<13) return 'Sag
   });
   links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',close); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape')close(); });
+})();
+</script>
+<script>
+/* Figures added from the book notes: Lundmark's knot, the three relativistic
+   universes, the two Cepheid families and the history of Andromeda's distance. */
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  function dot(g,cx,cy,r,fill,op){ const c=document.createElementNS(NS,'circle');
+    c.setAttribute('cx',cx.toFixed(1)); c.setAttribute('cy',cy.toFixed(1)); c.setAttribute('r',r.toFixed(2));
+    c.setAttribute('fill',fill); if(op!=null) c.setAttribute('fill-opacity',op.toFixed(2)); g.appendChild(c); }
+
+  // a crowd of faint stars inside the magnifier, densest at the knot's core
+  const lk=$('lk_stars');
+  if(lk){ const r=mulberry32(1922);
+    for(let i=0;i<320;i++){
+      const core=i<220, s=core?28:60;
+      const x=300+gauss(r)*s, y=120+gauss(r)*s;
+      if(Math.hypot(x-300,y-120)>82) continue;
+      const warm=r()<0.6;
+      dot(lk,x,y,0.5+r()*(core?1.1:1.4),warm?'#ffe6bf':'#dfe6ff',0.45+r()*0.55);
+    } }
+
+  // three universes, read top to bottom as time passes
+  const md=$('mdl_dots');
+  if(md){
+    const cols=[{cx:70,sp:[20,20,20],c:'#ffb24a'},{cx:210,sp:[7,15,28],c:'#b08cff'},{cx:350,sp:[7,13,21],c:'#5ee6a8'}];
+    const rows=[82,132,182];
+    cols.forEach(col=>rows.forEach((y,k)=>{
+      const ln=document.createElementNS(NS,'line');
+      ln.setAttribute('x1',col.cx-62); ln.setAttribute('x2',col.cx+62); ln.setAttribute('y1',y); ln.setAttribute('y2',y);
+      ln.setAttribute('stroke','rgba(140,160,230,0.18)'); md.appendChild(ln);
+      for(let j=-2;j<=2;j++) dot(md,col.cx+j*col.sp[k],y,3.6,col.c,0.95);
+    }));
+    ['earlier','','later'].forEach((t,k)=>{ if(!t) return; const tx=document.createElementNS(NS,'text');
+      tx.setAttribute('x',4); tx.setAttribute('y',rows[k]-10); tx.setAttribute('class','sm'); tx.textContent=t; md.appendChild(tx); });
+  }
+
+  if(typeof Plotly==='undefined') return;
+
+  // Baade's two Cepheid families
+  if($('plot_pops')){
+    const P=[], M1=[], M2=[];
+    for(let lp=0.1;lp<=2.001;lp+=0.02){ const p=Math.pow(10,lp); P.push(p); M1.push(cepM(p)); M2.push(cepM(p)+1.5); }
+    const v1=31.4, a=cepM(v1), b=a+1.5;
+    Plotly.newPlot('plot_pops',[
+      {x:P,y:M1,mode:'lines',line:{color:'#3fd0ff',width:2.5},hovertemplate:'Classical (Type I)<br>P=%{x:.1f} d<br>M=%{y:.2f}<extra></extra>'},
+      {x:P,y:M2,mode:'lines',line:{color:'#ff6b9d',width:2.5,dash:'dash'},hovertemplate:'Type II<br>P=%{x:.1f} d<br>M=%{y:.2f}<extra></extra>'},
+      {x:[v1,v1],y:[a,b],mode:'markers',marker:{size:10,color:['#3fd0ff','#ff6b9d'],line:{color:'#fff',width:1}},hoverinfo:'skip'}
+    ], baseLayout({
+      margin:{l:56,r:12,t:12,b:46},
+      xaxis:ax({type:'log',title:{text:'Period (days)'},range:[0.1,2]}),
+      yaxis:ax({title:{text:'Absolute magnitude'},autorange:'reversed'}),
+      shapes:[{type:'line',xref:'x',yref:'y',x0:v1,x1:v1,y0:a,y1:b,line:{color:'#e8ecff',width:1.5,dash:'dot'}}],
+      annotations:[
+        {x:Math.log10(3),y:cepM(3),text:'Andromeda\'s kind',showarrow:false,yshift:16,xanchor:'center',font:{color:'#3fd0ff',size:11.5}},
+        {x:Math.log10(4),y:cepM(4)+1.5,text:'the kind behind the 1920s scale',showarrow:false,yshift:-16,xanchor:'left',xshift:-20,font:{color:'#ff6b9d',size:11.5}},
+        {x:Math.log10(v1),y:(a+b)/2,text:'V1: 1.5 mag<br>= ×2 distance',showarrow:true,arrowcolor:'#e8ecff',arrowwidth:1,ax:30,ay:80,xanchor:'right',font:{color:'#e8ecff',size:11.5}}
+      ]
+    }), PCFG);
+  }
+
+  // Andromeda's distance through time
+  if($('plot_m31hist')){
+    const pts=[
+      {yr:1922,d:1.5,who:'Öpik',pos:'top center'},
+      {yr:1925,d:0.9,who:'Hubble',pos:'bottom center'},
+      {yr:1952,d:2.0,who:'Baade',pos:'top center'},
+      {yr:2020,d:2.5,who:'today',pos:'top center'}];
+    Plotly.newPlot('plot_m31hist',[
+      {x:pts.map(p=>p.yr),y:pts.map(p=>p.d),mode:'lines+markers+text',text:pts.map(p=>p.who),textposition:pts.map(p=>p.pos),
+       textfont:{color:'#e8ecff',size:12},line:{color:'rgba(94,230,168,0.5)',width:1.5},marker:{size:10,color:'#5ee6a8'},
+       hovertemplate:'%{x}: %{y} million ly<extra></extra>',cliponaxis:false}
+    ], baseLayout({
+      margin:{l:56,r:16,t:16,b:46},
+      xaxis:ax({title:{text:'Year of the estimate'},range:[1915,2030]}),
+      yaxis:ax({title:{text:'Million light-years'},range:[0,3]}),
+      shapes:[{type:'line',xref:'paper',x0:0,x1:1,y0:0.3,y1:0.3,line:{color:'#ffb24a',width:1.5,dash:'dash'}}],
+      annotations:[{xref:'paper',x:0.99,y:0.3,xanchor:'right',yshift:10,showarrow:false,text:'Shapley\'s whole Milky Way',font:{color:'#ffb24a',size:11.5}}]
+    }), PCFG);
+  }
 })();
 </script>
 </body>
