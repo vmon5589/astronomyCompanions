@@ -358,6 +358,13 @@ nav .navToggle{ display:none; }
   .plot.short{height:260px}
   .plot.mid{height:320px}
   .only-narrow{display:none}
+  .ctl-pick{display:none}
+  @media(max-width:640px){
+    /* phones: one slider at a time, chosen from a dropdown, so it stays next to the figure */
+    .ctl-pick{display:block}
+    .controls .ctl-sw:not(.ctl-on){display:none}
+    .ctl-pick select{font-size:16px; padding:9px 10px}   /* 16px stops iOS zooming in on focus */
+  }
   @media(max-width:759px){ .only-wide{display:none} .only-narrow{display:inline} }
   @media(max-width:640px){
     #cen_year{height:600px} #cen_scatter{height:680px}
@@ -1273,6 +1280,26 @@ const TRS={};
         xaxis:ax({title:'distance from the star (arcsec)',range:[-FOV,FOV]}),yaxis:ax({type:'log',title:'brightness (star peak = 1)',range:[-10.5,0.3]})}),PCFG);
   }
   pre.addEventListener('change',setPre); [sS,pS,cS,cor].forEach(e=>e.addEventListener('input',draw)); REDRAW.push(draw); setPre();
+})();
+
+/* =======================================================================
+   Phones: labs with several sliders show one at a time, picked from a dropdown
+======================================================================= */
+(function(){
+  document.querySelectorAll('.lab .controls').forEach((box,bi)=>{
+    const ctls=[...box.children].filter(c=>c.classList.contains('ctl')&&c.querySelector('input[type=range]'));
+    if(ctls.length<2) return;
+    // option name: the label's own text, without its live value or any maths
+    const name=c=>[...c.querySelector('label').childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')
+      .replace(/\$[^$]*\$/g,'').replace(/\(\s*\)/g,'').replace(/\s+/g,' ').trim();
+    const wrap=document.createElement('div'); wrap.className='ctl ctl-pick';
+    const lab=document.createElement('label'), sel=document.createElement('select');
+    sel.id='ctlpick'+bi; lab.htmlFor=sel.id; lab.textContent='Adjust';
+    ctls.forEach((c,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=name(c); sel.appendChild(o); c.classList.add('ctl-sw'); });
+    wrap.append(lab,sel); box.insertBefore(wrap,ctls[0]);
+    const show=i=>ctls.forEach((c,j)=>c.classList.toggle('ctl-on',j===+i));
+    sel.addEventListener('change',()=>show(sel.value)); show(0);
+  });
 })();
 
 /* =======================================================================
