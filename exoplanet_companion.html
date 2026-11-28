@@ -229,7 +229,6 @@
 
   /* ---------- Very small phones (≤400px) ---------- */
   @media(max-width:400px){
-    .stat{ flex:1 1 100%; }
     header.hero h1{ font-size:26px; }
   }
 
@@ -360,7 +359,35 @@ nav .navToggle{ display:none; }
   .plot.mid{height:320px}
   .only-narrow{display:none}
   @media(max-width:759px){ .only-wide{display:none} .only-narrow{display:inline} }
-  @media(max-width:640px){ #cen_year{height:600px} #cen_scatter{height:680px} }
+  @media(max-width:640px){
+    #cen_year{height:600px} #cen_scatter{height:680px}
+    /* phones: put the plot right under the picture, sliders next, readouts last,
+       so the picture and the plot are both on screen while dragging a slider */
+    .lab.plot-first{display:flex; flex-direction:column}
+    .lab.plot-first > .plot{order:1; height:260px; margin-top:8px}
+    .lab.plot-first > .controls{order:2}
+    .lab.plot-first > .readout{order:3}
+    .lab.plot-first > .src{order:4}
+    .lab.plot-first figcaption{padding:6px 11px; font-size:12px}
+    /* figures above the sliders, readouts after */
+    .lab.figs-first{display:flex; flex-direction:column}
+    .lab.figs-first > .controls, .lab.figs-first > .chk{order:1}
+    .lab.figs-first > .readout{order:2}
+    .lab.figs-first > .src{order:3}
+    .lab.figs-first > .figrow{margin-top:4px; margin-bottom:12px}
+    .lab.figs-first figcaption{padding:6px 11px; font-size:12px}
+    /* radial velocity: two pictures, then sliders, then the velocity plot, readouts last */
+    .lab.rv-lab{display:flex; flex-direction:column}
+    .lab.rv-lab > .controls{order:1}
+    .lab.rv-lab > #rv_plot{order:2}
+    .lab.rv-lab > .readout{order:3}
+    .lab.rv-lab > .plot ~ h3, .lab.rv-lab > #rv_pg, .lab.rv-lab > .src{order:4}
+    .lab.rv-lab figcaption{padding:6px 11px; font-size:12px}
+    /* weigh lab: chain of results as a 2-column grid */
+    .chain{grid-template-columns:1fr 1fr; gap:8px}
+    .link{padding:8px 10px}
+    .link .lv{font-size:16px}
+  }
   .src{font-size:11.5px; color:var(--muted); margin:6px 2px 0}
   .src a{color:var(--cyan); text-decoration:none}
   /* weighing chain */
@@ -453,7 +480,7 @@ nav .navToggle{ display:none; }
     <div id="tr_raw" class="plot short"></div>
   </div>
 
-  <div class="lab">
+  <div class="lab plot-first">
     <h3><span class="dot"></span>Slide the planet across the star</h3>
     <p class="hint">Top: the star as we would see it, with the planet drawn to scale. Bottom: the real brightness measurements from every transit, lined up on top of each other, with the dip your planet would make drawn in green. Move the planet with the first slider. Then change its size and path until the green line runs through the data.</p>
     <div class="tgl" id="tr_tgl">
@@ -495,7 +522,7 @@ nav .navToggle{ display:none; }
     <p class="hint">Twelve-hour averages of the whole mission. The dashed lines mark the four transits.</p>
     <div id="k4_full" class="plot short"></div>
   </div>
-  <div class="lab">
+  <div class="lab plot-first">
     <h3><span class="dot"></span>Stack the transits</h3>
     <p class="hint">Add transits one at a time. The noise averages down, and the dip only gets clear once all four are stacked.</p>
     <div class="controls">
@@ -527,7 +554,7 @@ nav .navToggle{ display:none; }
     <div class="key"><div class="kt">Semi-amplitude K</div><p>The star's top speed along our line of sight, in m/s.</p></div>
     <div class="key"><div class="kt">Minimum mass</div><p>Without knowing the orbit's tilt, K only gives $M_p \sin i$, a lower limit on the planet's mass.</p></div>
   </div>
-  <div class="lab">
+  <div class="lab rv-lab">
     <h3><span class="dot"></span>Move the planet, watch the star's spectrum shift</h3>
     <p class="hint"><span class="only-wide">Left</span><span class="only-narrow">Top</span>: the system from above, with Earth toward the bottom. <span class="only-wide">Right</span><span class="only-narrow">Middle</span>: the star's spectrum, with its dark lines shifting as the star moves. Below: the real velocity measurements, lined up by orbital phase so every orbit overlaps. Move the planet around its orbit, then change its mass until the green curve fits the measurements.</p>
     <div class="tgl" id="rv_tgl">
@@ -591,7 +618,7 @@ nav .navToggle{ display:none; }
     <div class="key"><div class="kt">Microarcsecond (µas)</div><p>One millionth of an arcsecond, about the width of a coin on the Moon seen from Earth.</p></div>
     <div class="key"><div class="kt">Proper motion &amp; parallax</div><p>The star's own drift across the sky, plus a yearly loop from Earth's orbit. Both are much bigger than the planet's signal.</p></div>
   </div>
-  <div class="lab">
+  <div class="lab figs-first">
     <h3><span class="dot"></span>Move the planet, follow the star on the sky</h3>
     <p class="hint"><span class="only-wide">Left</span><span class="only-narrow">Top</span>: the system from above. <span class="only-wide">Right</span><span class="only-narrow">Bottom</span>: the star's position on the sky as Gaia would measure it. Tick the box to add the star's own drift and yearly parallax loop, the real motion the planet's signal has to be found inside.</p>
     <div class="controls">
@@ -631,7 +658,7 @@ nav .navToggle{ display:none; }
     <div class="key"><div class="kt">Planetary anomaly</div><p>A planet near the ring adds a brief extra spike lasting hours, on top of a brightening that lasts weeks.</p></div>
     <div class="key"><div class="kt">One-shot</div><p>The alignment never repeats, so each event can be observed only once.</p></div>
   </div>
-  <div class="lab">
+  <div class="lab plot-first">
     <h3><span class="dot"></span>Slide the background star behind the lens</h3>
     <p class="hint">The distant source star (yellow) drifts behind the lens star and its planet. Its light is split into two images that brighten as it nears the Einstein ring.</p>
     <figure><canvas id="ml_canvas" width="900" height="300"></canvas></figure>
@@ -664,7 +691,7 @@ nav .navToggle{ display:none; }
     <div class="key"><div class="kt">Coronagraph</div><p>A mask inside the telescope that blocks the star's light but lets nearby faint objects through.</p></div>
     <div class="key"><div class="kt">Speckles</div><p>Leftover blobs of starlight scattered by imperfect optics. They look just like planets.</p></div>
   </div>
-  <div class="lab">
+  <div class="lab figs-first">
     <h3><span class="dot"></span>Move the planet out of the glare</h3>
     <p class="hint"><span class="only-wide">Left</span><span class="only-narrow">Top</span>: a simulated infrared image around the star. <span class="only-wide">Right</span><span class="only-narrow">Bottom</span>: brightness along a line from the star through the planet. The planet is detected when its peak (green) rises above the dashed detection limit.</p>
     <div class="controls">
